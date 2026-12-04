@@ -81,39 +81,46 @@ document.addEventListener("DOMContentLoaded", () => {
       '<path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3.5 17.5c5.667 4.667 11.333 4.667 17 0" /><path d="M19 18.5l-2 -8.5l1 -2l2 1l1.5 -1.5l-2.5 -4.5c-5.052 .218 -5.99 3.133 -7 6h-6a3 3 0 0 0 -3 3" /><path d="M5 18.5l2 -9.5" /><path d="M8 20l2 -5h4l2 5" />',
   };
 
+  // Lógica popup servicios
   botonesServicios.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const titulo = btn.dataset.titulo;
-      const descripcion = btn.dataset.descripcion;
-      const infosesiones = btn.dataset.infosesiones;
-      const icono = btn.dataset.icono;
-      const beneficios = btn.dataset.beneficios.split(",");
-      const btnAgendarCita = btn.dataset.btncita;
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const servicioId = parseInt(btn.dataset.id);
+    const servicio = serviciosData.find((s) => s.id === servicioId);
 
-      document.getElementById("popupServiciosTitulo").textContent = titulo;
-      document.getElementById("popupServiciosDescripcion").innerHTML = descripcion;
-      document.getElementById("popupServiciosinfosesiones").innerHTML = infosesiones;
-      document.getElementById("popupServiciosBoton").onclick = () => {
-        window.open(btnAgendarCita, "_blank");
-      };
+    if (!servicio) return;
 
-      const iconoContainer = document.getElementById("popupServiciosIcono");
-      iconoContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">${iconos[icono]}</svg>`;
+    document.getElementById("popupServiciosTitulo").textContent = servicio.titulo;
+    document.getElementById("popupServiciosDescripcion").textContent = servicio.descripcion;
+    document.getElementById("popupServiciosBoton").onclick = () => {
+      window.open(servicio.btncita, "_blank");
+    };
 
-      const lista = document.getElementById("popupServiciosBeneficios");
-      lista.innerHTML = "";
-      beneficios.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        lista.appendChild(li);
-      });
+    const iconoContainer = document.getElementById("popupServiciosIcono");
+    iconoContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">${iconos[servicio.icono]}</svg>`;
 
-      popupServicios.classList.add("active");
-      document.body.classList.add("no-scroll");
-      document.documentElement.classList.add("no-scroll");
+    const lista = document.getElementById("popupServiciosInfoSesiones");
+    lista.innerHTML = "";
+    servicio.infoSesiones.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      lista.appendChild(li);
     });
+
+    // Cómo funciona → AHORA SÍ lista con ✓ (antes era texto crudo)
+    const listaSesiones = document.getElementById("popupServiciosComoFunciona");
+    listaSesiones.innerHTML = "";
+    servicio.comoFunciona.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      listaSesiones.appendChild(li);
+    });
+
+    popupServicios.classList.add("active");
+    document.body.classList.add("no-scroll");
+    document.documentElement.classList.add("no-scroll");
   });
+});
 
   cerrarServicios.addEventListener("click", () => {
     popupServicios.classList.remove("active");

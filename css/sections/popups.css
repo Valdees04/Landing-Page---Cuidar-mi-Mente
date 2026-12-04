@@ -51,7 +51,7 @@ body.no-scroll {
   border-radius: 20px;
   padding: 40px;
   position: relative;
-  
+
   overflow-y: auto;
   overscroll-behavior: contain;
 
@@ -116,9 +116,9 @@ body.no-scroll {
     height: fit-content;
     gap: 20px;
 
-    .popup-servicios-beneficios {
-      background: #F0F8FA;
-      border: 2px solid #D6EDF5;
+    .popup-servicios-infoSesiones {
+      background: #f0f8fa;
+      border: 2px solid #d6edf5;
       border-radius: 15px;
       padding: 20px;
       width: 100%;
@@ -157,22 +157,37 @@ body.no-scroll {
       flex-direction: column;
       justify-content: space-between;
 
-      .infoSesionesContainer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-around;
-        background: #F0F8FA;
-        border: 2px solid #D6EDF5;
+      .comoFuncionaContainer {
+        background: #f0f8fa;
+        border: 2px solid #d6edf5;
         border-radius: 15px;
         padding: 20px;
-        height: 100%;
+        width: 100%;
 
-        .popup-servicios-infosesiones {
+        h4 {
+          color: #2097c2;
+          font-weight: 700;
+          font-size: 16px;
+          margin-bottom: 15px;
+        }
+
+        ul {
+          list-style: none;
+        }
+
+        li {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          margin-bottom: 12px;
           font-size: 16px;
           color: #3f484f;
-          line-height: 1.6;
-          white-space: pre-line;
+
+          &::before {
+            content: "✓";
+            color: #2097c2;
+            font-weight: bold;
+          }
         }
       }
 
@@ -289,12 +304,12 @@ body.no-scroll {
     transition:
       transform 0.3s ease,
       opacity 0.3s ease;
-    
+
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
 
-    &::-webkit-scrollbar{
+    &::-webkit-scrollbar {
       display: none;
     }
   }
@@ -325,7 +340,7 @@ body.no-scroll {
     .popup-profesional-datos {
       padding: 40px;
       max-height: 90vh;
-      
+
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: none;
@@ -342,7 +357,7 @@ body.no-scroll {
 
       .popup-profesional-cargo {
         font-size: 16px;
-        color: #2B90C1;
+        color: #2b90c1;
         font-weight: 600;
         display: block;
         margin-bottom: 30px;
@@ -355,14 +370,14 @@ body.no-scroll {
         margin-bottom: 25px;
 
         .info-box {
-          background: #EBF5F3;
-          border: 2px solid #D2E9E4;
+          background: #ebf5f3;
+          border: 2px solid #d2e9e4;
           padding: 15px;
           border-radius: 12px;
 
           h4 {
             font-size: 14px;
-            color: #3A6B61;
+            color: #3a6b61;
             font-weight: 700;
             margin-bottom: 5px;
             text-transform: uppercase;
@@ -370,7 +385,7 @@ body.no-scroll {
 
           p {
             font-size: 13px;
-            color: #173E44;
+            color: #173e44;
             font-weight: 500;
             white-space: pre-line;
           }
@@ -379,8 +394,8 @@ body.no-scroll {
 
       .popup-profesional-enfoque,
       .popup-profesional-prioridad {
-        background: #F0F8FA;
-        border: 2px solid #D6EDF5;
+        background: #f0f8fa;
+        border: 2px solid #d6edf5;
         padding: 20px;
         border-radius: 12px;
         margin-bottom: 15px;
@@ -388,7 +403,7 @@ body.no-scroll {
 
         h4 {
           font-size: 16px;
-          color: #2B90C1;
+          color: #2b90c1;
           margin-bottom: 10px;
           font-weight: 700;
         }
@@ -493,17 +508,16 @@ body.no-scroll {
       transform 0.4s ease,
       opacity 0.4s ease;
     scrollbar-width: none;
-    
-    &::-webkit-scrollbar{
+
+    &::-webkit-scrollbar {
       display: none;
     }
-
 
     .popup-info {
       padding: 40px;
       width: 60%;
       max-height: 750px;
-      
+
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: none;
@@ -537,9 +551,9 @@ body.no-scroll {
         margin: 20px 0;
 
         div {
-          background: #EBF5F3;
-          border: 2px solid #D2E9E4;
-          color: #3A6B61;
+          background: #ebf5f3;
+          border: 2px solid #d2e9e4;
+          color: #3a6b61;
           font-weight: 500;
           padding: 10px;
           border-radius: 15px;
@@ -563,8 +577,8 @@ body.no-scroll {
       }
 
       .incluye {
-        background: #F0F8FA;
-        border: 2px solid #D6EDF5;
+        background: #f0f8fa;
+        border: 2px solid #d6edf5;
         margin-top: 10px;
         border-radius: 20px;
         padding: 15px;
@@ -588,13 +602,13 @@ body.no-scroll {
     width: 40%;
     position: relative;
 
-    img{
+    img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 0 20px 20px 0;
     }
-    
+
     .overlay-texto {
       position: absolute;
       bottom: 20px;
@@ -605,5 +619,3 @@ body.no-scroll {
     }
   }
 }
-
-
